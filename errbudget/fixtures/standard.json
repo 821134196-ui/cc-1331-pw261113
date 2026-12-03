@@ -1,0 +1,325 @@
+{
+  "description": "sampled request-log batches with full-retention ground truth; exercises duplicate ingestion, a late correction, too-few sampled errors, an unknown rate, and a sampling-rate change mid-incident",
+  "confidence": 0.95,
+  "window_minutes": 15,
+  "budgets": {
+    "2026-12-01T00:00:00Z/15m": 200.0,
+    "2026-12-01T00:15:00Z/15m": 500.0,
+    "2026-12-01T00:30:00Z/15m": 200.0
+  },
+  "records": [
+    {
+      "batch_id": "p0-edge-a",
+      "node": "edge-a",
+      "period": "2026-12-01T00:00:00Z/15m",
+      "sampling_rate": 0.001,
+      "sampled_requests": 6,
+      "sampled_errors": 4,
+      "emitted_at": "2026-12-01T00:15:00Z",
+      "received_at": "2026-12-01T00:15:07Z"
+    },
+    {
+      "batch_id": "p0-edge-b",
+      "node": "edge-b",
+      "period": "2026-12-01T00:00:00Z/15m",
+      "sampling_rate": 1.0,
+      "sampled_requests": 400,
+      "sampled_errors": 1,
+      "emitted_at": "2026-12-01T00:15:00Z",
+      "received_at": "2026-12-01T00:15:07Z"
+    },
+    {
+      "batch_id": "p1-edge-c",
+      "node": "edge-c",
+      "period": "2026-12-01T00:15:00Z/15m",
+      "sampling_rate": 1.0,
+      "sampled_requests": 60,
+      "sampled_errors": 0,
+      "emitted_at": "2026-12-01T00:30:00Z",
+      "received_at": "2026-12-01T00:30:07Z"
+    },
+    {
+      "batch_id": "p1-edge-e",
+      "node": "edge-e",
+      "period": "2026-12-01T00:15:00Z/15m",
+      "sampling_rate": 1.0,
+      "sampled_requests": 90,
+      "sampled_errors": 3,
+      "emitted_at": "2026-12-01T00:30:00Z",
+      "received_at": "2026-12-01T00:30:07Z"
+    },
+    {
+      "batch_id": "p1-edge-f",
+      "node": "edge-f",
+      "period": "2026-12-01T00:15:00Z/15m",
+      "sampling_rate": 0.01,
+      "sampled_requests": 29,
+      "sampled_errors": 0,
+      "emitted_at": "2026-12-01T00:30:00Z",
+      "received_at": "2026-12-01T00:30:07Z"
+    },
+    {
+      "batch_id": "p1-edge-d",
+      "node": "edge-d",
+      "period": "2026-12-01T00:15:00Z/15m",
+      "sampling_rate": null,
+      "sampled_requests": 3500,
+      "sampled_errors": 35,
+      "emitted_at": "2026-12-01T00:30:00Z",
+      "received_at": "2026-12-01T00:30:07Z"
+    },
+    {
+      "batch_id": "p2-edge-a-part1",
+      "node": "edge-a",
+      "period": "2026-12-01T00:30:00Z/15m",
+      "sampling_rate": 0.25,
+      "sampled_requests": 157,
+      "sampled_errors": 55,
+      "emitted_at": "2026-12-01T00:45:00Z",
+      "received_at": "2026-12-01T00:45:07Z"
+    },
+    {
+      "batch_id": "p2-edge-a-part2",
+      "node": "edge-a",
+      "period": "2026-12-01T00:30:00Z/15m",
+      "sampling_rate": 0.02,
+      "sampled_requests": 20,
+      "sampled_errors": 4,
+      "emitted_at": "2026-12-01T00:52:00Z",
+      "received_at": "2026-12-01T00:52:07Z"
+    },
+    {
+      "batch_id": "p0-edge-b",
+      "node": "edge-b",
+      "period": "2026-12-01T00:00:00Z/15m",
+      "sampling_rate": 1.0,
+      "sampled_requests": 400,
+      "sampled_errors": 1,
+      "emitted_at": "2026-12-01T00:15:00Z",
+      "received_at": "2026-12-01T00:19:07Z"
+    },
+    {
+      "batch_id": "p0-edge-a-corr",
+      "node": "edge-a",
+      "period": "2026-12-01T00:00:00Z/15m",
+      "sampling_rate": 0.001,
+      "sampled_requests": 6,
+      "sampled_errors": 2,
+      "emitted_at": "2026-12-01T01:05:00Z",
+      "received_at": "2026-12-01T01:07:00Z",
+      "replaces": [
+        "p0-edge-a"
+      ]
+    }
+  ],
+  "windows": [
+    {
+      "batch_id": "p0-edge-a",
+      "node": "edge-a",
+      "period": "2026-12-01T00:00:00Z/15m",
+      "sampling_rate": 0.001,
+      "seed": 1001,
+      "true_requests": 4000,
+      "true_errors": 1978,
+      "kept_requests": 6,
+      "kept_errors": 4
+    },
+    {
+      "batch_id": "p0-edge-b",
+      "node": "edge-b",
+      "period": "2026-12-01T00:00:00Z/15m",
+      "sampling_rate": 1.0,
+      "seed": 2001,
+      "true_requests": 400,
+      "true_errors": 1,
+      "kept_requests": 400,
+      "kept_errors": 1
+    },
+    {
+      "batch_id": "p1-edge-c",
+      "node": "edge-c",
+      "period": "2026-12-01T00:15:00Z/15m",
+      "sampling_rate": 1.0,
+      "seed": 3001,
+      "true_requests": 60,
+      "true_errors": 0,
+      "kept_requests": 60,
+      "kept_errors": 0
+    },
+    {
+      "batch_id": "p1-edge-e",
+      "node": "edge-e",
+      "period": "2026-12-01T00:15:00Z/15m",
+      "sampling_rate": 1.0,
+      "seed": 4001,
+      "true_requests": 90,
+      "true_errors": 3,
+      "kept_requests": 90,
+      "kept_errors": 3
+    },
+    {
+      "batch_id": "p1-edge-f",
+      "node": "edge-f",
+      "period": "2026-12-01T00:15:00Z/15m",
+      "sampling_rate": 0.01,
+      "seed": 5001,
+      "true_requests": 3000,
+      "true_errors": 15,
+      "kept_requests": 29,
+      "kept_errors": 0
+    },
+    {
+      "batch_id": "p1-edge-d",
+      "node": "edge-d",
+      "period": "2026-12-01T00:15:00Z/15m",
+      "sampling_rate": null,
+      "seed": 6001,
+      "true_requests": 3500,
+      "true_errors": 35,
+      "kept_requests": 3500,
+      "kept_errors": 35
+    },
+    {
+      "batch_id": "p2-edge-a-part1",
+      "node": "edge-a",
+      "period": "2026-12-01T00:30:00Z/15m",
+      "sampling_rate": 0.25,
+      "seed": 7001,
+      "true_requests": 600,
+      "true_errors": 185,
+      "kept_requests": 157,
+      "kept_errors": 55
+    },
+    {
+      "batch_id": "p2-edge-a-part2",
+      "node": "edge-a",
+      "period": "2026-12-01T00:30:00Z/15m",
+      "sampling_rate": 0.02,
+      "seed": 8001,
+      "true_requests": 900,
+      "true_errors": 163,
+      "kept_requests": 20,
+      "kept_errors": 4
+    }
+  ],
+  "expected": {
+    "2026-12-01T00:00:00Z/15m": {
+      "true_errors": 1979,
+      "true_requests": 4400,
+      "charge": 6294,
+      "budget": 200.0,
+      "bonferroni_windows": 1,
+      "windows_covered": true,
+      "known_windows": [
+        {
+          "node": "edge-a",
+          "batch_id": "p0-edge-a",
+          "true_errors": 1978,
+          "sampled_errors": 2,
+          "interval": [
+            243,
+            7222
+          ],
+          "charge": 6293
+        },
+        {
+          "node": "edge-b",
+          "batch_id": "p0-edge-b",
+          "true_errors": 1,
+          "sampled_errors": 1,
+          "interval": [
+            1,
+            1
+          ],
+          "charge": 1
+        }
+      ],
+      "unknown_windows": []
+    },
+    "2026-12-01T00:15:00Z/15m": {
+      "true_errors": 53,
+      "true_requests": 6650,
+      "charge": 301,
+      "budget": 500.0,
+      "bonferroni_windows": 1,
+      "windows_covered": true,
+      "known_windows": [
+        {
+          "node": "edge-c",
+          "batch_id": "p1-edge-c",
+          "true_errors": 0,
+          "sampled_errors": 0,
+          "interval": [
+            0,
+            0
+          ],
+          "charge": 0
+        },
+        {
+          "node": "edge-e",
+          "batch_id": "p1-edge-e",
+          "true_errors": 3,
+          "sampled_errors": 3,
+          "interval": [
+            3,
+            3
+          ],
+          "charge": 3
+        },
+        {
+          "node": "edge-f",
+          "batch_id": "p1-edge-f",
+          "true_errors": 15,
+          "sampled_errors": 0,
+          "interval": [
+            0,
+            367
+          ],
+          "charge": 298
+        }
+      ],
+      "unknown_windows": [
+        {
+          "node": "edge-d",
+          "batch_id": "p1-edge-d",
+          "true_errors": 35,
+          "sampled_errors": 35,
+          "sampled_requests": 3500
+        }
+      ]
+    },
+    "2026-12-01T00:30:00Z/15m": {
+      "true_errors": 348,
+      "true_requests": 1500,
+      "charge": 785,
+      "budget": 200.0,
+      "bonferroni_windows": 2,
+      "windows_covered": true,
+      "known_windows": [
+        {
+          "node": "edge-a",
+          "batch_id": "p2-edge-a-part1",
+          "true_errors": 185,
+          "sampled_errors": 55,
+          "interval": [
+            173,
+            277
+          ],
+          "charge": 277
+        },
+        {
+          "node": "edge-a",
+          "batch_id": "p2-edge-a-part2",
+          "true_errors": 163,
+          "sampled_errors": 4,
+          "interval": [
+            56,
+            508
+          ],
+          "charge": 508
+        }
+      ],
+      "unknown_windows": []
+    }
+  }
+}
